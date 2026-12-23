@@ -1,0 +1,925 @@
+/* Cairo & Tajawal loaded non-blocking via index.html */
+
+body.sp-experience {
+  background: #f4eef0 !important;
+  color-scheme: light;
+}
+
+body.sp-experience .mobile-cart-trigger {
+  display: none !important;
+}
+
+.sp-page {
+  --sp-bg: #f4eef0;
+  --sp-card: #ffffff;
+  --sp-fld: #f4eef0;
+  --sp-tx: #2a0a12;
+  --sp-mut: #7a6068;
+  --sp-line: #eadbe0;
+  --sp-bur: #7c0f2e;
+  --sp-bur2: #5e0820;
+  --sp-gold: #ffd21f;
+  --sp-gold2: #f4b800;
+  --sp-gold-bg: #fff8d1;
+  min-height: 100vh;
+  background: var(--sp-bg);
+  color: var(--sp-tx);
+  font-family: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  direction: rtl;
+  text-align: right;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+.sp-page *,
+.sp-page *::before,
+.sp-page *::after {
+  box-sizing: border-box;
+}
+
+.sp-app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--sp-bg);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+}
+
+/* Sticky Top Header matching Hero + HTML palette */
+.sp-top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 14px;
+  background: var(--sp-card);
+  box-shadow: 0 1px 0 var(--sp-line), 0 6px 18px #0000000d;
+}
+
+.sp-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.sp-brand {
+  min-width: 0;
+  flex: 1;
+}
+
+.sp-brand h1 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--sp-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-brand small {
+  display: block;
+  color: var(--sp-mut);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sp-top-price {
+  background: var(--sp-fld);
+  color: var(--sp-bur);
+  border: 1px solid var(--sp-line);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.sp-ib {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sp-fld);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--sp-tx);
+  flex-shrink: 0;
+}
+
+.sp-bdg {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--sp-bur);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Full-bleed Hero directly uninterrupted */
+.sp-hero {
+  position: relative;
+  background: #f4eef0;
+}
+
+.sp-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sp-hot {
+  position: absolute;
+  left: 66%;
+  top: 83%;
+  width: 32%;
+  height: 9%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+/* Uniform Card Container matching clean.html */
+.sp-card {
+  background: var(--sp-card);
+  border-radius: 24px;
+  margin: 14px 12px 0;
+  padding: 16px;
+  box-shadow: 0 4px 18px #5e082414;
+}
+
+.sp-ch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sp-ch h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sp-tx);
+}
+
+.sp-ch span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sp-bur);
+  background: var(--sp-fld);
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+
+/* Variant Grid using crisp Hero-derived photos */
+.sp-vg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sp-v {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+.sp-ph {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  box-shadow: 0 0 0 1px var(--sp-line);
+  background: var(--sp-fld);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.sp-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.sp-v b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--sp-tx);
+}
+
+.sp-dt {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--sp-line);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sp-v.on .ph-wrap,
+.sp-v.on .sp-ph {
+  border-color: var(--sp-bur);
+  box-shadow: 0 0 0 3px #7c0f2e33;
+}
+
+.sp-check-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sp-bur);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 28px;
+  text-align: center;
+  box-shadow: 0 3px 8px #00000033;
+}
+
+.sp-hint {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  color: var(--sp-mut);
+  font-weight: 600;
+}
+
+/* Hero-matched Burgundy + Yellow Accent Section */
+.sp-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  color: #fff;
+  border-radius: 20px;
+  padding: 14px 16px;
+}
+
+.sp-offer-main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.sp-offer-ico {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sp-offer-tag {
+  display: inline-block;
+  background: var(--sp-gold);
+  color: var(--sp-tx);
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.sp-offer-main small {
+  display: block;
+  opacity: 0.92;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sp-offer-price {
+  background: #ffffff;
+  color: var(--sp-bur);
+  padding: 7px 12px;
+  border-radius: 14px;
+  text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px #00000024;
+}
+
+.sp-offer-price b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.sp-offer-price s {
+  display: block;
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--sp-mut);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* Hero Signature Maroon Check Pills (identical to Hero visual badges) */
+.sp-hero-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sp-hero-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  color: #fff;
+  border: 2px solid #fff;
+  outline: 1px solid var(--sp-line);
+  border-radius: 999px;
+  padding: 8px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+  box-shadow: 0 4px 12px #7c0f2e24;
+}
+
+.sp-hero-pill i {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sp-bur);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Service Tiles Grid matching clean.html .tg */
+.sp-tg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sp-tg div {
+  background: var(--sp-fld);
+  border-radius: 18px;
+  padding: 12px 6px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sp-tx);
+}
+
+.sp-tg em {
+  display: block;
+  font-style: normal;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+/* Inline Order Form Card in exact Hero Burgundy + Jaune Poussin design */
+.sp-form-card {
+  scroll-margin-top: calc(70px + env(safe-area-inset-top, 0px));
+  background: linear-gradient(180deg, #fffdf2 0%, #fff4f7 52%, #ffffff 100%);
+  border: 3px solid var(--sp-gold);
+  box-shadow: 0 12px 30px #7c0f2e2b, 0 0 0 4px #ffd21f38;
+}
+
+.sp-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -4px -4px 14px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  border: 2px solid var(--sp-gold);
+  box-shadow: 0 6px 16px #7c0f2e38;
+}
+
+.sp-form-head-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sp-form-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sp-form-save-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--sp-gold);
+  color: var(--sp-tx);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px #00000024;
+}
+
+.sp-form-price-pill {
+  background: linear-gradient(135deg, var(--sp-gold), var(--sp-gold2));
+  color: var(--sp-tx);
+  border: 2px solid #ffffff;
+  padding: 7px 13px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  box-shadow: 0 4px 12px #00000028;
+}
+
+.sp-form-price-pill s {
+  color: var(--sp-bur);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.sp-qty-row {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: var(--sp-gold-bg);
+  border: 2px solid var(--sp-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sp-tx);
+}
+
+.sp-qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-qty-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  border: 2px solid var(--sp-bur);
+  background: var(--sp-gold);
+  color: var(--sp-tx);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px #7c0f2e24;
+}
+
+.sp-qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sp-qty-val {
+  min-width: 24px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--sp-bur);
+}
+
+.sp-sm {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.sp-sm .sp-v {
+  width: 96px;
+}
+
+.sp-sm .sp-ph {
+  border-radius: 16px;
+  border-color: #f0d7de;
+}
+
+.sp-sm .sp-v.on .sp-ph {
+  border-color: var(--sp-gold);
+  box-shadow: 0 0 0 3px var(--sp-bur);
+}
+
+.sp-sm .sp-v b {
+  font-size: 12.5px;
+  margin-top: 6px;
+}
+
+.sp-sm .sp-check-badge {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  font-size: 13px;
+  top: 6px;
+  left: 6px;
+  background: var(--sp-gold);
+  color: var(--sp-tx);
+  border: 2px solid var(--sp-bur);
+}
+
+.sp-sl {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sp-bur);
+  min-height: 20px;
+  margin: 6px 2px 0;
+}
+
+.sp-size-pill {
+  margin-top: 8px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff3f6, #fffbe2);
+  border: 1.5px solid #f0b9c8;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sp-tx);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sp-size-pill span {
+  background: var(--sp-gold);
+  color: var(--sp-tx);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+/* Vibrant Chick-Yellow + Burgundy Inputs */
+.sp-fl {
+  position: relative;
+  margin-top: 11px;
+}
+
+.sp-fl-ico {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--sp-gold);
+  border: 1.5px solid var(--sp-bur);
+  transform: translateY(-50%);
+  color: var(--sp-bur);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.sp-fl input,
+.sp-fl select {
+  width: 100%;
+  height: 54px;
+  border: 2px solid #e6b84d;
+  border-radius: 16px;
+  background: #fffdf8;
+  padding: 0 54px 0 14px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--sp-tx);
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: 0 3px 10px #ffd21f22;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sp-fl input::placeholder {
+  color: #825360;
+  opacity: 1;
+}
+
+.sp-fl input:focus,
+.sp-fl select:focus {
+  outline: none;
+  border-color: var(--sp-bur);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px #ffd21f66;
+}
+
+/* Home vs Stopdesk delivery selector matching Hero palette */
+.sp-delivery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 11px;
+}
+
+.sp-del-btn {
+  border: 2px solid #ecd4dc;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 11px 8px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--sp-tx);
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sp-del-btn.on {
+  border-color: var(--sp-gold);
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  color: #ffffff;
+  box-shadow: 0 6px 16px #7c0f2e38, 0 0 0 2px var(--sp-gold);
+}
+
+.sp-del-btn b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.sp-del-btn small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sp-bur);
+}
+
+.sp-del-btn.on small {
+  color: var(--sp-gold);
+}
+
+/* Bold Burgundy & Yellow Summary Card */
+.sp-summary-box {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  border: 2px solid var(--sp-gold);
+  color: #ffffff;
+  box-shadow: 0 6px 18px #7c0f2e30;
+}
+
+.sp-sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 3px 0;
+}
+
+.sp-sum-row strong {
+  color: #ffffff;
+}
+
+.sp-sum-row.total {
+  margin-top: 7px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 210, 31, 0.55);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sp-sum-row.total b {
+  color: var(--sp-gold);
+  font-size: 20px;
+}
+
+.sp-err {
+  color: #d6336c;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 8px 4px 0;
+  min-height: 4px;
+}
+
+.sp-cta {
+  border: 2px solid var(--sp-gold);
+  border-radius: 999px;
+  height: 54px;
+  padding: 0 26px;
+  background: linear-gradient(135deg, var(--sp-gold), var(--sp-gold2));
+  color: var(--sp-tx);
+  font: inherit;
+  font-weight: 900;
+  font-size: 18.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 0 0 2px var(--sp-bur), 0 8px 20px #7c0f2e44;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.sp-cta:active {
+  transform: scale(0.97);
+}
+
+.sp-cta:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.sp-submit {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.sp-note {
+  text-align: center;
+  color: var(--sp-bur);
+  font-size: 13px;
+  font-weight: 800;
+  margin: 10px 0 0;
+}
+
+/* Confirmation Screen matching clean.html #ok */
+.sp-ok {
+  text-align: center;
+  padding: 26px 8px 14px;
+}
+
+.sp-ok-ico {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--sp-bur);
+  color: #fff;
+  font-style: normal;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.sp-ok h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--sp-tx);
+}
+
+.sp-ok p {
+  margin: 0 0 14px;
+  color: var(--sp-mut);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.sp-ok-ticket {
+  background: var(--sp-fld);
+  border: 1.5px solid var(--sp-line);
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.75;
+}
+
+/* Sticky Bottom Bar with Burgundy + Jaune Poussin Hero Vibe */
+.sp-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(135deg, var(--sp-bur), var(--sp-bur2));
+  border-top: 2px solid var(--sp-gold);
+  box-shadow: 0 -8px 24px #5e082038;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sp-bar.hidden {
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sp-bs {
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-bs b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--sp-gold);
+}
+
+.sp-bs b s {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sp-bs small {
+  display: block;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Seamless Abandoned Order Consent Notice matching Hero Burgundy + Jaune Poussin */
+.sp-page .checkout-draft-notice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1.5px solid #e6b84d;
+  border-radius: 16px;
+  background: var(--sp-gold-bg);
+  color: var(--sp-tx);
+  text-align: right;
+  font-size: 12px;
+}
+
+.sp-page .checkout-draft-box {
+  border-color: rgba(124, 15, 46, 0.35);
+}
+
+.sp-page .checkout-draft-check input:checked + .checkout-draft-box {
+  border-color: var(--sp-bur);
+  background: var(--sp-bur);
+}
+
+.sp-page .checkout-draft-check small {
+  color: var(--sp-mut);
+}
+
+.sp-page .checkout-draft-status {
+  color: #15803d;
+}
+
+.sp-page .checkout-draft-error {
+  color: #d6336c;
+}
