@@ -3,7 +3,7 @@ import { z } from "zod";
 export const shippingRateSourceSchema = z.enum(["auto", "ecom", "ecotrack", "zrexpress"]);
 export type ShippingRateSource = z.infer<typeof shippingRateSourceSchema>;
 
-export const DEFAULT_STORE_ID = "ma-boutique";
+export const DEFAULT_STORE_ID = "doudi-fashion";
 
 export const storeBrandSchema = z.object({
   id: z.string().trim().min(1).max(64),
@@ -38,10 +38,10 @@ export const DEFAULT_STORES: StoreBrandConfig[] = [
   {
     id: DEFAULT_STORE_ID,
     slug: DEFAULT_STORE_ID,
-    name: "Ma Boutique",
-    tagline: "Mode, beauté & tendances en Algérie",
-    taglineAr: "تشكيلة مميزة وجودة عالية في كل الجزائر",
-    announcement: "✨ Livraison rapide 58 wilayas · Paiement à la livraison",
+    name: "Doudi Fashion",
+    tagline: "Mode féminine, beauté & tendances en Algérie",
+    taglineAr: "دودي فاشن — أزياء نسائية أنيقة والتوصيل لجميع الولايات",
+    announcement: "✨ Doudi Fashion · Livraison rapide 58 wilayas · Paiement à la livraison",
     accentColor: "#ec4899",
     isDefault: true,
     active: true,

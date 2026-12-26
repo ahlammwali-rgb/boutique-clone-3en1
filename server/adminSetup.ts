@@ -86,7 +86,7 @@ export function verifyAdminPasswordToken(cookieHeader: string | undefined): User
   return {
     id: 1,
     openId: "admin-password-owner",
-    name: "Miss Sensuelle",
+    name: "Doudi Fashion",
     email: null,
     loginMethod: "password",
     role: "admin",

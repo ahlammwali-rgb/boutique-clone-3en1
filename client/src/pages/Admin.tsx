@@ -278,7 +278,7 @@ function AdminPageContent() {
   const { theme, toggleTheme } = useTheme();
   const meQuery = trpc.auth.me.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
   const isOwner = !String(meQuery.data?.openId || "").startsWith("staff:");
-  const currentActorName = meQuery.data?.name || "Miss Sensuelle";
+  const currentActorName = meQuery.data?.name || "Doudi Fashion";
   const initialUrlParams = useMemo(() => {
     if (typeof window === "undefined") return new URLSearchParams();
     return new URLSearchParams(window.location.search);
@@ -1632,7 +1632,7 @@ const [transferredFilterQuery, setTransferredFilterQuery] = useState<string | nu
       : digits.startsWith("0")
         ? `213${digits.slice(1)}`
         : `213${digits}`;
-    const msg = `Bonjour ${order.customer || ""} 🌸, c'est la boutique Miss Sensuelle concernant votre commande ${order.id} (${order.product} - ${formatDZD(order.total)} vers ${order.wilaya}). Nous avons essayé de vous joindre par téléphone pour confirmer l'expédition. Pouvez-vous nous confirmer votre commande ? Merci !\n\nمرحبا ${order.customer || ""} 🌸، نتصل بك من متجر Miss Sensuelle لتأكيد طلبيتك (${order.product} - ${formatDZD(order.total)}). يرجى الرد لتأكيد الإرسال وشكراً!`;
+    const msg = `Bonjour ${order.customer || ""} 🌸, c'est la boutique Doudi Fashion concernant votre commande ${order.id} (${order.product} - ${formatDZD(order.total)} vers ${order.wilaya}). Nous avons essayé de vous joindre par téléphone pour confirmer l'expédition. Pouvez-vous nous confirmer votre commande ? Merci !\n\nمرحبا ${order.customer || ""} 🌸، نتصل بك من متجر Doudi Fashion لتأكيد طلبيتك (${order.product} - ${formatDZD(order.total)}). يرجى الرد لتأكيد الإرسال وشكراً!`;
     window.open(`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     notify("Ouverture de WhatsApp · action enregistrée dans l'historique ✦");
   };

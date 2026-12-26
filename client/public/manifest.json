@@ -1,7 +1,7 @@
 {
-  "name": "Miss Sensuelle Admin",
-  "short_name": "MS Admin",
-  "description": "Tableau de bord de gestion des commandes et alertes Miss Sensuelle",
+  "name": "Doudi Fashion Admin",
+  "short_name": "Doudi Admin",
+  "description": "Tableau de bord de gestion des commandes et alertes Doudi Fashion",
   "start_url": "/admin",
   "scope": "/",
   "display": "standalone",
