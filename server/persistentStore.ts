@@ -499,12 +499,21 @@ function normalizeServerCatalogProducts(productsList: Record<string, unknown>[])
           );
         const hasLegacyGallery =
           Array.isArray(p.gallery) && p.gallery.includes("/images/petit-meche/02-petit-meche.jpg");
+        const hasRemovedBlondDore =
+          (Array.isArray(p.colors) && p.colors.includes("بلوند ذهبي طبيعي")) ||
+          (Array.isArray(p.variantImages) &&
+            p.variantImages.some(
+              v =>
+                v &&
+                typeof v === "object" &&
+                ((v as { name?: unknown }).name === "بلوند ذهبي طبيعي" ||
+                  String((v as { image?: unknown }).image || "").includes("/images/petit-meche/variants/blond-dore.jpg"))
+            ));
         if (!hasNewVariants || hasLegacyGallery) {
-          next.colors = ["أسود", "شاتين كلير", "بلوند ذهبي طبيعي", "شاتين فونسي", "بلوند بلاتين"];
+          next.colors = ["أسود", "شاتين كلير", "شاتين فونسي", "بلوند بلاتين"];
           next.variantImages = [
             { name: "أسود", image: "/images/petit-meche/variants/noir.jpg" },
             { name: "شاتين كلير", image: "/images/petit-meche/variants/chatain-clair.jpg" },
-            { name: "بلوند ذهبي طبيعي", image: "/images/petit-meche/variants/blond-dore.jpg" },
             { name: "شاتين فونسي", image: "/images/petit-meche/variants/chatain-fonce.jpg" },
             { name: "بلوند بلاتين", image: "/images/petit-meche/variants/blond-platine.jpg" },
           ];
@@ -516,6 +525,20 @@ function normalizeServerCatalogProducts(productsList: Record<string, unknown>[])
             "/images/petit-meche/05-petit-meche.jpg",
             "/images/petit-meche/06-petit-meche.jpg",
           ];
+          changed = true;
+        } else if (hasRemovedBlondDore) {
+          if (Array.isArray(p.colors)) {
+            next.colors = p.colors.filter(c => c !== "بلوند ذهبي طبيعي");
+          }
+          if (Array.isArray(p.variantImages)) {
+            next.variantImages = p.variantImages.filter(
+              v =>
+                !v ||
+                typeof v !== "object" ||
+                ((v as { name?: unknown }).name !== "بلوند ذهبي طبيعي" &&
+                  !String((v as { image?: unknown }).image || "").includes("/images/petit-meche/variants/blond-dore.jpg"))
+            );
+          }
           changed = true;
         }
       }
@@ -694,7 +717,7 @@ export function getCloudToken(): string {
 }
 
 const CLOUD_API_URL =
-  "https://api.github.com/repos/ahlammwali-rgb/boutique-clone-3en1-db/contents/store-state.json";
+  "https://api.github.com/repos/ahlammwali-rgb/missensuelle-db/contents/store-state.json";
 const LOCAL_DATA_DIR = path.resolve(process.cwd(), ".data");
 const LOCAL_STORE_FILE = path.join(LOCAL_DATA_DIR, "store-state.json");
 
@@ -793,7 +816,7 @@ async function fetchCloudState(): Promise<{
       let base64Content = json.content;
       if (!base64Content && json.sha) {
         const blobRes = await fetch(
-          `https://api.github.com/repos/ahlammwali-rgb/boutique-clone-3en1-db/git/blobs/${json.sha}`,
+          `https://api.github.com/repos/ahlammwali-rgb/missensuelle-db/git/blobs/${json.sha}`,
           {
             method: "GET",
             headers: {

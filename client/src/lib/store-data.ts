@@ -9,6 +9,7 @@ export type LandingTemplateId = "doudoune" | "extensions" | "abaya" | "coat" | "
 export type ProductVariantImage = {
   name: string;
   image: string;
+  disabled?: boolean;
 };
 
 export type ProductLandingConfig = {
@@ -328,10 +329,13 @@ export function getCatalogProducts(): Product[] {
 export function getProductVariantOptions(product: Product | undefined): ProductVariantImage[] {
   if (!product) return [{ name: "Noir", image: "" }];
   if (product.variantImages && product.variantImages.length > 0) {
-    return product.variantImages.map((v, idx) => ({
-      name: v.name || product.colors?.[idx] || `اللون ${idx + 1}`,
-      image: v.image || product.gallery?.[idx] || product.image || "",
-    }));
+    const active = product.variantImages.filter(v => !v.disabled);
+    if (active.length > 0) {
+      return active.map((v, idx) => ({
+        name: v.name || product.colors?.[idx] || `اللون ${idx + 1}`,
+        image: v.image || product.gallery?.[idx] || product.image || "",
+      }));
+    }
   }
   const isDoudoune = product.id === "p-008" || product.slug === "doudoune-hiver-luxe";
   if (isDoudoune) {
